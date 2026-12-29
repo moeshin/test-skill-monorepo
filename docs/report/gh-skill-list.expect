@@ -1,0 +1,20 @@
+#!/usr/bin/expect -f
+
+set env(NO_COLOR) 1
+
+set commit_hash [lindex $argv 0]
+
+set timeout 10
+spawn -noecho gh skill install moeshin/test-skill-monorepo --pin "$commit_hash"
+expect {
+  "(all skills)" {
+    flush stdout
+    close
+    exit 0
+  }
+  timeout {
+    puts stderr "expect: timeout"
+    close
+    exit 1
+  }
+}
